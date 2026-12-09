@@ -8,7 +8,7 @@ File ini khusus untuk AI. Baca file ini dan `PETA.md` dulu. Jangan membuka file 
 - Halaman utama (`index.html`) adalah GALERI sederhana: kartu berbagai jenis website dan landing page, dengan filter (Semua, Siap dilihat, Landing page, Website).
 - Setiap contoh hidup di foldernya sendiri: `contoh/<slug>/` (berisi `index.html`, `style.css`, `script.js`). Contoh INDEPENDEN: tidak berbagi file dengan contoh lain dan tidak memiliki tautan ke galeri atau ke contoh lain. Pengunjung masuk ke contoh lewat galeri, tetapi di dalam contoh tampilannya seperti website biasa milik klien.
 - Kartu galeri dibuat dari satu file data: `assets/contoh.js`. Kartu berstatus `tersedia` menampilkan pratinjau iframe langsung ke halaman contoh; kartu berstatus `segera` hanya tile ikon dan label "Segera hadir" (isinya menyusul, tanpa halaman).
-- Contoh yang sudah jadi: `contoh/teras-kopi/` (landing page kedai kopi fiktif, tombol utama pesan lewat WhatsApp). Teras Kopi dibuat SEBELUM aturan bagian 7: belum punya slot gambar dan `PROMPT_GAMBAR.md`, favicon masih emoji, dan gayanya masih umum. Anggap belum final dan sesuaikan dengan bagian 7 saat pengguna memintanya.
+- Contoh yang sudah jadi: `contoh/teras-kopi/` (landing page kedai kopi fiktif, tombol utama pesan lewat WhatsApp). Contoh kedua: `contoh/dapur-pelita/` (restoran dan katering fiktif, tema gelap anggur dan saffron, dibuat sesuai bagian 7). Contoh ketiga: `contoh/klinik-bening/` (klinik fiktif, tema bersih teal dan mint, pemilih jadwal dokter, dibuat sesuai bagian 7). Teras Kopi sudah dirombak (update 006) mengikuti seluruh bagian 7, termasuk 7.5.
 - Jenis lain sudah terdaftar di galeri sebagai `segera` dan dikerjakan satu per satu atas permintaan pengguna.
 - Di-hosting di GitHub Pages (branch `main`, folder root). Semua halaman memakai `noindex` karena ini demo untuk klien.
 - Semua nama, harga, angka, dan ulasan di contoh adalah CONTOH, bukan data asli klien.
@@ -92,7 +92,7 @@ Urutan kerja:
 
 ## 6. Aturan galeri (hanya `index.html` dan `assets/`)
 
-Gaya galeri sengaja tenang dan seragam supaya contoh di dalamnya yang menonjol. Aturan ini TIDAK berlaku untuk halaman contoh.
+Gaya galeri sengaja tenang dan seragam supaya contoh di dalamnya yang menonjol. Aturan ini TIDAK berlaku untuk halaman contoh. Sebaliknya, bagian 7.5 (tampilan berbeda per layar) berlaku untuk contoh saja; galeri cukup responsif lewat grid yang menyesuaikan lebar.
 
 - Satu font: Manrope (400, 500, 600). Tema gelap. Ukuran teks dari gaya bernama (`heading-1` sampai `caption-3`), spasi dari token `--s-25` sampai `--s-900`, radius nilai Tailwind (radius dalam = radius luar dikurangi jarak bila jarak di bawah 32px).
 - Latar hanya `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`. Gradien hanya pada teks judul.
@@ -186,28 +186,59 @@ sudut kamera, suasana, dan hal yang dihindari. Tujuannya agar semua gambar terli
 Aturan isi prompt:
 - Bahasa Inggris yang rinci (hasil gambar lebih akurat). Keterangan slot dalam bahasa Indonesia. Bila pengguna meminta, tulis dalam bahasa Indonesia.
 - Setiap prompt memuat: subjek, komposisi dan sudut, pencahayaan, palet (sebut hex yang sama dengan halaman), gaya, rasio, dan ruang aman untuk teks bila gambar akan ditimpa teks.
+- Bila slot memakai rasio berbeda antar ukuran layar (bagian 7.5), minta subjek di tengah dengan margin aman yang cukup agar tetap utuh saat dipotong ke rasio mobile maupun desktop. Satu slot tetap satu file.
 - Tanpa teks, huruf, logo, atau watermark di dalam gambar. Semua teks tetap berupa teks HTML.
 - Untuk gambar transparan tulis eksplisit: "transparent background, PNG, isolated subject, no background, no ground shadow, no checkerboard". Jika hasilnya tidak benar benar transparan, pengguna menghapus latarnya dulu sebelum disimpan.
 - Orang dan wajah dibuat generik. Jangan meminta tokoh nyata, merek, atau karakter berhak cipta.
 - Jumlah slot yang wajar: sekitar 6 sampai 14 per contoh. Beri nama file kebab case huruf kecil tanpa spasi.
 - Cara pakai untuk pengguna: tempel "Gaya gambar bersama" + prompt slot ke ChatGPT, simpan hasilnya ke `contoh/<slug>/gambar/` dengan nama file sesuai slot, lalu muat ulang halaman.
 
-### 7.5 Kualitas umum
+### 7.5 Responsif: tampilan BERBEDA per ukuran layar
+Setiap website dirancang sebagai tampilan yang berbeda untuk mobile dan desktop, dan untuk layar sempit dan lebar. Bukan satu desain yang sekadar mengecil atau melebar. Rancang tiap kelas layar secara terpisah:
+
+| Kelas | Lebar | Arah rancangan |
+|---|---|---|
+| Mobile (sempit) | di bawah 640px | Satu kolom, ritme vertikal, teks dan target sentuh besar (minimal 44px), navigasi ramah jempol (menu layar penuh atau bilah bawah), tombol utama selalu terjangkau (menempel di bawah atau terlihat di layar pertama). |
+| Tablet | 640px sampai 1023px | Komposisi sendiri, biasanya dua kolom atau susunan campuran. Bukan mobile yang dibesarkan dan bukan desktop yang dikecilkan. |
+| Desktop | 1024px sampai 1439px | Multi kolom, split, sticky, bento atau susunan berlapis; navigasi terbuka di atas atau samping; interaksi hover dan kursor. |
+| Layar sangat lebar | 1440px ke atas | Isi dibatasi wadah (`max-width`) dan tetap seimbang di 1920px dan 2560px; hero dan latar memanfaatkan lebar dengan sengaja, bukan melebar kosong atau terpusat di tengah tanpa komposisi. |
+
+Wajib berbeda antara mobile dan desktop, minimal pada:
+- **Hero:** tata letak dan urutan elemen berbeda (mis. mobile: gambar di atas lalu teks; desktop: split atau teks raksasa menimpa gambar).
+- **Navigasi:** pola berbeda (mis. mobile: menu layar penuh atau bilah bawah; desktop: bar atas atau sisi).
+- **Minimal 2 seksi** disusun ulang dengan pola berbeda, bukan hanya kolomnya ditumpuk (mis. mobile: deretan kartu yang digeser dengan scroll snap; desktop: grid bento atau panel sticky; garis waktu vertikal di mobile, horizontal di desktop).
+- **Tipografi dan spasi:** ukuran dan ritme berbeda, memakai `clamp()` agar mengalir di antara titik patah, bukan melompat kasar.
+- **Interaksi:** mobile memakai gestur dan sentuhan (geser, snap, tap); gerak yang bergantung pada kursor (magnetik, tilt, kursor khusus, hover reveal) hanya aktif di desktop lewat `@media (hover: hover) and (pointer: fine)`. Fungsi penting tidak boleh hanya bisa lewat hover.
+
+Aturan teknis:
+- Mobile first: gaya dasar untuk layar sempit, lalu `@media (min-width: 640px)`, `1024px`, `1440px`. Container query boleh untuk komponen.
+- `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`. Beri ruang untuk `env(safe-area-inset-*)` pada elemen yang menempel di tepi layar. Pakai `dvh` (bukan `vh`) untuk tinggi layar penuh.
+- Konten penting tidak boleh dibuang di salah satu ukuran. Boleh disusun ulang atau diringkas tampilannya, tetapi bukan disembunyikan dengan `display: none`. Utamakan SATU markup yang diatur lewat CSS; markup ganda hanya bila benar benar perlu, dan versi yang tersembunyi harus ikut tersembunyi dari pembaca layar.
+- Slot gambar: file tetap satu, tetapi `aspect-ratio`, `object-position`, dan ukuran slot boleh berbeda per titik patah lewat variabel CSS (`--rasio`, `--fokus`).
+- Ponsel landscape (tinggi di bawah 500px): hero tidak boleh terpotong; pakai `min-height`, bukan tinggi tetap.
+- Tidak ada overflow horizontal dan tidak ada teks terpotong pada zoom 200 persen atau ukuran teks sistem besar.
+- Gerak di mobile lebih ringan (kurangi parallax berat dan efek yang membebani) tetapi tetap memenuhi minimal 3 jenis gerak pada bagian 7.1.
+
+Cara memeriksa: buka pada lebar 360, 390, 768, 1024, 1280, 1440, dan 1920px, plus ponsel landscape. Setiap kelas harus terlihat dirancang, bukan sekadar muat.
+
+### 7.6 Kualitas umum
 - HTML semantik, fokus keyboard terlihat, kontras teks memadai, `prefers-reduced-motion` dihormati.
 - Setiap elemen interaktif punya status hover, active, dan focus. Tidak ada tautan mati. Form punya validasi dengan pesan kesalahan inline (bukan `alert`).
-- Periksa pada lebar 390px: tanpa overflow horizontal, tombol utama terlihat di layar pertama.
+- Responsif mengikuti bagian 7.5. Pada 390px: tanpa overflow horizontal dan tombol utama terlihat di layar pertama.
 - Teks contoh terasa nyata (bukan "Lorem ipsum"). Untuk klien sungguhan jangan mengarang harga, angka, atau ulasan; pakai penanda seperti `{{harga}}`.
 - Tanpa framework atau build. Pustaka boleh dimuat dari CDN (cdnjs, jsDelivr) dengan versi dikunci.
 - Contoh independen: tanpa tautan ke galeri atau contoh lain.
 
-### 7.6 Daftar periksa sebelum mengirim zip
+### 7.7 Daftar periksa sebelum mengirim zip
 - [ ] Karakter berbeda dari contoh lain (palet, font, hero, gerak) dan ritme seksi bervariasi
 - [ ] Minimal 3 jenis gerak dan 1 elemen interaktif bermakna; reduced motion ditangani
 - [ ] Tidak ada emoji (termasuk favicon)
 - [ ] Setiap slot gambar: `data-gambar`, placeholder bergaya, `alt`, `width` dan `height`, snippet slot gambar ada di `script.js`
 - [ ] `PROMPT_GAMBAR.md` ada, daftar slotnya sama persis dengan HTML
 - [ ] `gambar/.gitkeep` ada di zip
-- [ ] 390px tanpa overflow, tidak ada tautan mati
+- [ ] Tampilan berbeda per layar (bagian 7.5): hero, navigasi, minimal 2 seksi, tipografi, dan interaksi berbeda antara mobile dan desktop; layar sangat lebar (1440px ke atas) tetap seimbang
+- [ ] Diperiksa di 360, 390, 768, 1024, 1280, 1440, 1920px dan ponsel landscape: tanpa overflow horizontal, tombol utama terlihat di layar pertama mobile, tidak ada tautan mati
+- [ ] Gerak berbasis hover hanya aktif di desktop; fungsi penting tidak bergantung pada hover
 - [ ] `assets/contoh.js` dan `PETA.md` diperbarui
 
 ## 8. Format jawaban AI

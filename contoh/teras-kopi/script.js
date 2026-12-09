@@ -2,146 +2,113 @@
   // SEKSI: konfigurasi (GANTI nomor WhatsApp klien: format 62, tanpa + dan tanpa 0 di depan)
   var WA_NUMBER = '6281234567890';
   var WA_TEXT = 'Halo Teras Kopi, saya ingin memesan.';
+  var ONGKIR = 5000, GRATIS_DI_ATAS = 150000;
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desk = matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)').matches;
+  var rp = function (n) { return 'Rp' + n.toLocaleString('id-ID'); };
+  var wa = function (t) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(t); };
 
-  function waLink(text) {
-    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+  // SEKSI: tautan whatsapp
+  $$('[data-wa]').forEach(function (a) { a.href = wa(WA_TEXT); a.target = '_blank'; a.rel = 'noopener'; });
+
+  // SEKSI: kata terpecah
+  $$('[data-words]').forEach(function (el) {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
+  });
+
+  // SEKSI: reveal dan penghitung angka
+  function hitung(el) {
+    if (reduce) return;
+    var to = +el.dataset.ke, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0;
+    (function f(t) {
+      t0 = t0 || t;
+      var p = Math.min((t - t0) / 1200, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + Math.round(to * e).toLocaleString('id-ID') + suf;
+      if (p < 1) requestAnimationFrame(f);
+    })(performance.now());
   }
-
-  // SEKSI: tombol WhatsApp
-  document.querySelectorAll('[data-wa]').forEach(function (a) {
-    a.href = waLink(WA_TEXT);
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
-
-  // SEKSI: menu mobile
-  var toggle = document.getElementById('toggle');
-  var menu = document.getElementById('menu');
-  function setMenu(open) {
-    menu.classList.toggle('open', open);
-    menu.inert = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-  toggle.addEventListener('click', function () {
-    setMenu(!menu.classList.contains('open'));
-  });
-  menu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { setMenu(false); });
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
-  });
-  window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
-    if (e.matches) setMenu(false);
-  });
-
-  // SEKSI: scroll reveal (sekali saja)
-  var reveals = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var revealIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('in');
-          revealIO.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    reveals.forEach(function (el) { revealIO.observe(el); });
-  }
-
-  // SEKSI: kalimat penegas (kata menyala satu per satu)
-  var tagline = document.querySelector('[data-words]');
-  if (tagline) {
-    var words = tagline.textContent.trim().split(/\s+/);
-    tagline.textContent = '';
-    var spans = words.map(function (w) {
-      var s = document.createElement('span');
-      s.className = 'w' + (reduce ? ' on' : '');
-      s.textContent = w;
-      tagline.appendChild(s);
-      tagline.appendChild(document.createTextNode(' '));
-      return s;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.dataset.ke) hitung(e.target);
+      io.unobserve(e.target);
     });
-    if (!reduce && 'IntersectionObserver' in window) {
-      var wordIO = new IntersectionObserver(function (entries) {
-        var hits = entries.filter(function (e) {
-          return e.isIntersecting || e.boundingClientRect.bottom < 0;
-        });
-        hits.sort(function (a, b) {
-          return spans.indexOf(a.target) - spans.indexOf(b.target);
-        });
-        hits.forEach(function (e, i) {
-          e.target.style.transitionDelay = (i * 60) + 'ms';
-          e.target.classList.add('on');
-          wordIO.unobserve(e.target);
-        });
-      }, { rootMargin: '0px 0px -40% 0px', threshold: 0 });
-      spans.forEach(function (s) { wordIO.observe(s); });
-    }
+  }, { threshold: .2 });
+  $$('.rv,[data-words],[data-ke]').forEach(function (el) { io.observe(el); });
+
+  // SEKSI: progres scroll dan parallax (hanya desktop)
+  var prog = $('#prog'), vis = $('.visual .slot'), tick = false;
+  function frame() {
+    tick = false;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    if (desk && !reduce && vis && scrollY < innerHeight * 1.5) vis.style.setProperty('--py', (scrollY * -.06) + 'px');
   }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
 
-  // SEKSI: penanda menu aktif
-  var links = document.querySelectorAll('.nav-links a, .menu a[href^="#"]');
-  var sections = ['manfaat', 'cara', 'ulasan', 'faq']
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    var navIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        links.forEach(function (a) {
-          if (a.getAttribute('href') === '#' + en.target.id) {
-            a.setAttribute('aria-current', 'true');
-          } else {
-            a.removeAttribute('aria-current');
-          }
-        });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    sections.forEach(function (s) { navIO.observe(s); });
-  }
-
-  // SEKSI: validasi form
-  var form = document.getElementById('form');
-  var status = document.getElementById('status');
-
-  function setError(field, message) {
-    var box = document.getElementById('err-' + field.name);
-    box.textContent = message;
-    if (message) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
-    return !message;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    status.textContent = '';
-
-    var nama = form.elements.nama;
-    var hp = form.elements.hp;
-    var pesan = form.elements.pesan;
-
-    var digits = hp.value.replace(/[\s\-]/g, '');
-    var okNama = setError(nama, nama.value.trim().length < 2 ? 'Isi nama Anda, minimal 2 huruf.' : '');
-    var okHp = setError(hp, /^(\+?62|0)8\d{8,11}$/.test(digits) ? '' : 'Nomor WhatsApp tidak valid. Contoh: 0812 3456 7890.');
-    var okPesan = setError(pesan, pesan.value.trim().length < 3 ? 'Tulis pesanan Anda, misalnya 2 es kopi susu.' : '');
-
-    if (!(okNama && okHp && okPesan)) {
-      (!okNama ? nama : !okHp ? hp : pesan).focus();
-      return;
-    }
-
-    var text = 'Halo Teras Kopi, saya ' + nama.value.trim() +
-      '. Pesanan: ' + pesan.value.trim() +
-      '. Nomor saya ' + hp.value.trim() + '.';
-    window.open(waLink(text), '_blank', 'noopener');
-    status.textContent = 'Pesanan disiapkan. WhatsApp akan terbuka agar Anda bisa mengirimnya.';
-    form.reset();
+  // SEKSI: tombol magnetik (hanya desktop)
+  if (desk && !reduce) $$('[data-mag]').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.translate = ((e.clientX - r.left - r.width / 2) * .25) + 'px ' + ((e.clientY - r.top - r.height / 2) * .35) + 'px';
+    });
+    b.addEventListener('pointerleave', function () { b.style.translate = ''; });
   });
+
+  // SEKSI: pemilih menu dan nota
+  var items = $$('.item'), qty = items.map(function () { return 0; }), sub = 0, ong = 0, lok = $('#lok'), err = $('#err');
+  function render() {
+    var li = '';
+    sub = 0;
+    items.forEach(function (it, i) {
+      if (!qty[i]) return;
+      var h = qty[i] * +it.dataset.harga;
+      sub += h;
+      li += '<li class="baris"><span>' + qty[i] + ' x ' + it.dataset.nama + '</span><span>' + rp(h) + '</span></li>';
+    });
+    ong = sub && sub <= GRATIS_DI_ATAS ? ONGKIR : 0;
+    $('#ringkas').innerHTML = li || '<li class="muted">Belum ada pesanan. Pilih menu dulu.</li>';
+    $('#ongkir').textContent = sub ? (ong ? rp(ong) : 'Gratis') : 'Rp0';
+    $('#total').textContent = rp(sub + ong);
+  }
+  $$('.step button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var it = b.closest('.item'), i = items.indexOf(it);
+      qty[i] = Math.max(0, Math.min(20, qty[i] + +b.dataset.d));
+      $('output', it).textContent = qty[i];
+      err.textContent = '';
+      render();
+    });
+  });
+  lok.addEventListener('input', function () { lok.removeAttribute('aria-invalid'); err.textContent = ''; });
+  $('#kirim').addEventListener('click', function () {
+    if (!sub) { err.textContent = 'Pilih minimal satu menu dulu.'; return; }
+    if (lok.value.trim().length < 3) {
+      err.textContent = 'Isi lokasi pengantaran, misalnya lantai dan nama gedung.';
+      lok.setAttribute('aria-invalid', 'true'); lok.focus(); return;
+    }
+    var baris = items.map(function (it, i) { return qty[i] ? '- ' + qty[i] + ' x ' + it.dataset.nama : ''; }).filter(Boolean);
+    var teks = 'Halo Teras Kopi, saya ingin memesan:\n' + baris.join('\n') + '\nTotal: ' + rp(sub + ong) + (ong ? ' (termasuk ongkir)' : ' (gratis ongkir)') + '\nLokasi: ' + lok.value.trim();
+    window.open(wa(teks), '_blank', 'noopener');
+  });
+
+  // SEKSI: slot gambar
+  (function () {
+    var EXT = ['webp', 'png', 'jpg', 'jpeg', 'svg', 'gif', 'avif'];
+    document.querySelectorAll('img[data-gambar]').forEach(function (img) {
+      var slot = img.closest('[data-slot]'), i = 0;
+      function coba() {
+        if (i >= EXT.length) { img.hidden = true; if (slot) slot.classList.add('kosong'); return; }
+        img.src = 'gambar/' + img.dataset.gambar + '.' + EXT[i++];
+      }
+      img.addEventListener('error', coba);
+      img.addEventListener('load', function () { img.hidden = false; if (slot) slot.classList.remove('kosong'); });
+      coba();
+    });
+  })();
 })();
