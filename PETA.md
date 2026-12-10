@@ -1,12 +1,12 @@
 # PETA proyek
 
-Perbarui file ini setiap kali struktur berubah. Update terakhir: 008
+Perbarui file ini setiap kali struktur berubah. Update terakhir: 009
 
 ## File
 - index.html : GALERI sederhana (halaman utama): judul, filter, grid kartu
 - 404.html : halaman 404 mandiri (CSS inline; ubah BASE di skrip bila repo proyek, misal "/nama-repo/")
 - assets/galeri.css : gaya galeri (token, gaya teks, kartu, thumbnail)
-- assets/contoh.js : DATA kartu (window.CONTOH): judul, jenis, ikon, deskripsi, status ('tersedia' atau 'segera'), path. 28 kartu: 3 tersedia (Teras Kopi, Restoran dan katering, Klinik dan kesehatan), 25 segera. Saat contoh jadi: ubah status dan isi path
+- assets/contoh.js : DATA kartu (window.CONTOH): judul, jenis, ikon, deskripsi, status ('tersedia' atau 'segera'), path. 28 kartu: 4 tersedia (Teras Kopi, Restoran dan katering, Klinik dan kesehatan, Salon dan barbershop), 24 segera. Saat contoh jadi: ubah status dan isi path
 - assets/galeri.js : render kartu (iframe untuk tersedia, tile ikon untuk segera), filter (Semua, Siap dilihat, Landing page, Website), skala thumbnail, reveal
 - contoh/<slug>/ : satu folder per contoh (index.html, style.css, script.js, PROMPT_GAMBAR.md, gambar/.gitkeep). Aturan wajib: README bagian 7
 - contoh/teras-kopi/ : landing page kedai kopi fiktif. Sudah sesuai bagian 7 (karakter nota kertas, slot gambar, PROMPT_GAMBAR.md, responsif 7.5)
@@ -50,5 +50,11 @@ script.js : WA_NUMBER dan WA_TEXT di atas; data jadwal contoh di const POLI (har
 PROMPT_GAMBAR.md : 4 slot (hero-klinik, ruang-periksa, tim-dokter, ruang-tunggu)
 Independen: tidak ada tautan ke galeri atau contoh lain
 
+## contoh/pangkas-garis
+index.html seksi: hero (#top), booking (#layanan: .daftar, .tiket), gaya (#gaya, .rel), pita, ruang, tanya (#tanya), footer
+Navigasi: satu markup nav.nav. Mobile/tablet = bilah bawah, desktop = rel samping kiri
+script.js : WA_NUMBER dan WA_TEXT di atas; seksi: kata terpecah, booking, slot gambar
+PROMPT_GAMBAR.md : 6 slot (hero-kursi, gaya-fade, gaya-sisir, gaya-tekstur, ruang, alat)
+
 ## Dependensi eksternal
-Google Fonts Manrope (galeri), Fraunces dan DM Sans (Teras Kopi), Cormorant Garamond dan Hanken Grotesk (Dapur Pelita), Bricolage Grotesque dan Figtree (Klinik Bening); Phosphor Icons 2.1.1 (unpkg)
+Google Fonts Manrope (galeri), Fraunces dan DM Sans (Teras Kopi), Cormorant Garamond dan Hanken Grotesk (Dapur Pelita), Bricolage Grotesque dan Figtree (Klinik Bening), Anton dan Work Sans (Pangkas Garis); Phosphor Icons 2.1.1 (unpkg)

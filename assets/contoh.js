@@ -6,7 +6,7 @@ window.CONTOH = [
 
   { judul: 'Restoran dan katering', jenis: 'Landing page', ikon: 'ph-fork-knife', deskripsi: 'Menu, reservasi, dan pesan antar', status: 'tersedia', path: 'contoh/dapur-pelita/' },
   { judul: 'Klinik dan kesehatan', jenis: 'Landing page', ikon: 'ph-stethoscope', deskripsi: 'Jadwal dokter dan buat janji', status: 'tersedia', path: 'contoh/klinik-bening/' },
-  { judul: 'Salon dan barbershop', jenis: 'Landing page', ikon: 'ph-scissors', deskripsi: 'Layanan, harga, dan booking', status: 'segera' },
+  { judul: 'Salon dan barbershop', jenis: 'Landing page', ikon: 'ph-scissors', deskripsi: 'Layanan, harga, dan booking', status: 'tersedia', path: 'contoh/pangkas-garis/' },
   { judul: 'Spa dan perawatan', jenis: 'Landing page', ikon: 'ph-sparkle', deskripsi: 'Paket perawatan dan reservasi', status: 'segera' },
   { judul: 'Bengkel dan servis', jenis: 'Landing page', ikon: 'ph-wrench', deskripsi: 'Layanan servis dan jadwal antrean', status: 'segera' },
   { judul: 'Gym dan kebugaran', jenis: 'Landing page', ikon: 'ph-barbell', deskripsi: 'Paket keanggotaan dan kelas', status: 'segera' },

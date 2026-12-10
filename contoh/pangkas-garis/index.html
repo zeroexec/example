@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pangkas Garis, barbershop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%231a2fbf' d='M0 0h8v8H0z'/%3E%3Cpath stroke='%23e8432e' stroke-width='2' d='M-1 7 7-1M1 9 9 1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke isi</a>
+<nav class="nav" aria-label="Utama">
+  <a class="brand" href="#top">Pangkas Garis</a>
+  <a href="#layanan">Layanan</a><a href="#gaya">Gaya</a><a href="#tanya">Tanya</a>
+  <a class="btn" href="#layanan">Booking</a>
+</nav>
+<main id="isi">
+<!-- SEKSI: hero -->
+<header class="hero" id="top">
+  <figure class="slot kosong foto" data-slot data-label="hero-kursi"><img data-gambar="hero-kursi" alt="Kursi pangkas klasik di barbershop" width="1024" height="1536" decoding="async"></figure>
+  <div class="judul">
+    <h1 data-pecah>Rapi sampai garis terakhir</h1>
+    <p>Pilih layanan, kapster, dan jam. Datang, duduk, selesai tanpa antre panjang.</p>
+    <a class="btn" href="#layanan">Pilih layanan</a>
+  </div>
+  <div class="tiang" aria-hidden="true"><i></i></div>
+</header>
+<!-- SEKSI: booking -->
+<form class="pesan" id="layanan" novalidate>
+  <fieldset class="daftar"><legend>Daftar harga</legend>
+    <label><input type="checkbox" name="s" value="Potong rambut" data-h="50000" data-m="40"><span>Potong rambut<small>40 menit, termasuk keramas</small></span><b>Rp50.000</b></label>
+    <label><input type="checkbox" name="s" value="Cukur jenggot" data-h="30000" data-m="20"><span>Cukur jenggot<small>20 menit, handuk hangat</small></span><b>Rp30.000</b></label>
+    <label><input type="checkbox" name="s" value="Creambath" data-h="60000" data-m="30"><span>Creambath<small>30 menit, pijat kepala</small></span><b>Rp60.000</b></label>
+    <label><input type="checkbox" name="s" value="Warna rambut" data-h="120000" data-m="60"><span>Warna rambut<small>60 menit, satu warna</small></span><b>Rp120.000</b></label>
+  </fieldset>
+  <div class="tiket">
+    <h2>Tiket kursi</h2>
+    <label>Nama<input id="nama" autocomplete="name"></label>
+    <label>Kapster<select id="kapster"><option>Siapa saja</option><option>Bang Ardi</option><option>Mas Yoga</option><option>Kak Rina</option></select></label>
+    <label>Tanggal<input id="tgl" type="date"></label>
+    <label>Jam<select id="jam"><option>10.00</option><option>13.00</option><option>15.00</option><option>17.00</option><option>19.00</option></select></label>
+    <output id="total" aria-live="polite">Belum ada layanan</output>
+    <p id="galat" role="alert"></p>
+    <button class="btn">Kirim lewat WhatsApp</button>
+  </div>
+</form>
+<!-- SEKSI: gaya -->
+<section class="gaya" id="gaya">
+  <h2>Gaya yang sering diminta</h2>
+  <div class="rel" tabindex="0" aria-label="Contoh gaya rambut">
+    <article><figure class="slot kosong" data-slot data-label="gaya-fade"><img data-gambar="gaya-fade" alt="Potongan low fade" width="1024" height="1536" loading="lazy"></figure><h3>Low fade</h3></article>
+    <article><figure class="slot kosong" data-slot data-label="gaya-sisir"><img data-gambar="gaya-sisir" alt="Sisir samping klasik" width="1024" height="1536" loading="lazy"></figure><h3>Sisir samping</h3></article>
+    <article><figure class="slot kosong" data-slot data-label="gaya-tekstur"><img data-gambar="gaya-tekstur" alt="Crop bertekstur" width="1024" height="1536" loading="lazy"></figure><h3>Crop tekstur</h3></article>
+  </div>
+</section>
+<div class="pita" aria-hidden="true"><p>Buka setiap hari &nbsp;/&nbsp; 10.00 sampai 21.00 &nbsp;/&nbsp; Buka setiap hari &nbsp;/&nbsp; 10.00 sampai 21.00</p></div>
+<!-- SEKSI: ruang -->
+<section class="ruang">
+  <figure class="slot kosong" data-slot data-label="ruang"><img data-gambar="ruang" alt="Suasana ruang barbershop" width="1536" height="1024" loading="lazy"></figure>
+  <blockquote>“Garisnya presisi dan jamnya tepat. Saya tidak perlu menunggu.”<cite>Dimas, ulasan contoh</cite></blockquote>
+  <figure class="slot kosong alat" data-slot data-label="alat"><img data-gambar="alat" alt="" width="1024" height="1024" loading="lazy"></figure>
+</section>
+<!-- SEKSI: tanya -->
+<section class="tanya" id="tanya">
+  <h2>Sebelum datang</h2>
+  <details><summary>Bisa datang tanpa booking?</summary><p>Bisa, selama ada kursi kosong. Booking didahulukan.</p></details>
+  <details><summary>Kalau terlambat?</summary><p>Kursi ditahan 10 menit, setelah itu jadwal digeser.</p></details>
+</section>
+</main>
+<footer><b>Pangkas Garis</b><p>Jalan Contoh 12. Semua nama, harga, dan ulasan hanya contoh.</p><p>Privasi: data formulir hanya dipakai untuk menyusun pesan WhatsApp dan tidak disimpan di situs ini.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
