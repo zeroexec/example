@@ -1,0 +1,58 @@
+/* ===== Token ===== */
+:root{--pasir:#f0e6da;--kakao:#4b2b2a;--mawar:#c4806d;--e:cubic-bezier(.4,0,.1,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--pasir);color:var(--kakao);font:16px/1.7 Mulish,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.6rem,10vw,5.5rem)}h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:24px}h3{font-size:1.5rem;margin-bottom:6px}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid #2f6f8f;outline-offset:3px}
+.btn{display:inline-block;min-height:48px;padding:10px 32px;border:0;border-radius:99px;background:var(--kakao);color:#fff;font:600 1rem Mulish,sans-serif;text-decoration:none;cursor:pointer;transition:transform .6s var(--e)}
+.btn:active{transform:scale(.96)}
+/* ===== Navigasi ===== */
+nav{position:fixed;z-index:10;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#fffaf4;border-radius:28px;box-shadow:0 6px 24px #4b2b2a33;padding:4px}
+nav a{color:inherit;text-decoration:none;min-height:44px;padding:9px 4px;font-size:.85rem}
+nav a[href="#top"]{display:none}
+/* ===== Seksi ===== */
+section,footer{padding:64px 20px}
+footer{padding-bottom:112px}
+.slot{position:relative;overflow:hidden;aspect-ratio:var(--rasio,3/2);border-radius:var(--bentuk,48% 52% 44% 56%/56% 46% 54% 44%);background:radial-gradient(circle at 30% 30%,#e8c9bb,var(--mawar))}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot.kosong::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center}
+.hero{display:grid;gap:28px;padding:24px 20px 40px;justify-items:center}
+.hero p{margin:16px auto 24px;max-width:44ch}
+.batu{width:min(100%,520px);--rasio:1;animation:tenang 2.4s var(--e) both}
+@keyframes tenang{from{opacity:0;transform:scale(1.12)}}
+.ritual article{display:grid;gap:16px;max-width:960px;margin:0 auto 48px}
+.ritual .slot{--bentuk:200px 200px 24px 24px;--rasio:4/3}
+.gelap{background:var(--kakao);color:#fff}
+.gelap .btn{background:var(--pasir);color:var(--kakao)}
+.lingkar{width:min(60vw,260px);aspect-ratio:1;margin:0 auto 24px;border-radius:50%;background:radial-gradient(var(--mawar),#c4806d33);transform:scale(.6)}
+.bernapas .lingkar{animation:napas 10s var(--e) infinite}
+@keyframes napas{40%,50%{transform:scale(1)}}
+#aba{min-height:3.4em;max-width:36ch;margin:0 auto 16px}
+.suasana{display:grid;gap:24px;align-items:center}
+form{display:grid;gap:10px;max-width:520px;margin:auto;text-align:left;background:#fffaf4;border-radius:32px;padding:24px}
+fieldset{border:0;padding:0}legend{font-weight:600}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--kakao)}
+input[type=date],input:not([type]),select#durasi,select#jam,#nama{width:100%;min-height:48px;padding:10px 14px;font:inherit;border:1px solid var(--kakao);border-radius:14px;background:#fff;color:var(--kakao)}
+output{display:block;font:2.2rem Marcellus,serif}
+#galat{color:#a12a1c;font-weight:600}
+details{max-width:640px;margin:auto;border-bottom:1px solid var(--mawar);text-align:left}summary{min-height:48px;padding:12px 0;font-weight:600;cursor:pointer}details p{padding-bottom:16px}
+/* ===== Gerak ===== */
+.js .muncul{opacity:0;transform:translateY(24px);transition:opacity 1.4s var(--e),transform 1.4s var(--e)}
+.js .muncul.tampak{opacity:1;transform:none}
+/* ===== Tablet ===== */
+@media(min-width:640px){.ritual article{grid-template-columns:1fr 1fr;align-items:center;text-align:left}.ritual article:nth-of-type(even) .slot{order:1}
+.suasana{grid-template-columns:1fr 1fr}.suasana>div{grid-column:1/-1;grid-row:1}}
+/* ===== Desktop ===== */
+@media(min-width:1024px){
+nav{top:16px;bottom:auto;left:50%;right:auto;translate:-50%;gap:32px;align-items:center;padding:8px 32px;white-space:nowrap}
+nav a[href="#top"]{display:block;font:1.4rem Marcellus,serif}
+.hero{grid-template-columns:5fr 6fr;align-items:center;text-align:left;padding:112px 6% 64px}.hero>div{order:-1}.hero p{margin-inline:0}.batu{--rasio:6/5;width:100%}
+.ritual article{display:block;text-align:center;margin:0}.ritual{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}.ritual h2{grid-column:1/-1}.ritual .slot{--rasio:3/4;margin-bottom:20px}.ritual article:nth-of-type(even){translate:0 56px}.ritual article:nth-of-type(even) .slot{order:0}
+.suasana{grid-template-columns:1fr 1.2fr 1fr}.suasana>div{grid-column:2}.suasana .slot{--rasio:3/4}.suasana>figure:first-child{grid-column:1;grid-row:1}}
+@media(min-width:1440px){section,footer,.hero{padding-inline:max(40px,calc(50vw - 620px))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.batu{animation:none}.js .muncul{transform:none}.bernapas .lingkar{animation:redup 10s var(--e) infinite}}
+@keyframes redup{0%,100%{opacity:.4}40%,50%{opacity:1}}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Rumah Teduh: spa dan perawatan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='23' rx='13' ry='6' fill='%234b2b2a'/%3E%3Cellipse cx='16' cy='12' rx='9' ry='5' fill='%23c4806d'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- SEKSI: navigasi -->
+<nav aria-label="Menu utama"><a href="#ritual">Ritual</a><a href="#napas">Napas</a><a href="#top">Rumah Teduh</a><a href="#suasana">Suasana</a><a href="#reservasi">Reservasi</a></nav>
+<main>
+<!-- SEKSI: hero -->
+<header id="top" class="hero">
+  <figure class="slot kosong batu" data-slot data-label="hero-ruang"><img data-gambar="hero-ruang" alt="Ruang perawatan yang tenang" width="1536" height="1024"></figure>
+  <div><h1>Pelankan hari Anda sejenak</h1><p>Spa rumahan dengan pijat, lulur, dan perawatan wajah. Buka setiap hari pukul 10.00 sampai 20.00.</p><a class="btn" href="#reservasi">Pesan waktu</a></div>
+</header>
+<!-- SEKSI: ritual -->
+<section id="ritual" class="ritual"><h2>Tiga ritual kami</h2><article class="muncul"><figure class="slot kosong " data-slot data-label="ritual-pijat"><img data-gambar="ritual-pijat" alt="Pijat tradisional" width="1536" height="1024" loading="lazy"></figure><div><h3>Pijat tradisional</h3><p>Tekanan perlahan dari telapak kaki hingga bahu dengan minyak kelapa.</p></div></article><article class="muncul"><figure class="slot kosong " data-slot data-label="ritual-lulur"><img data-gambar="ritual-lulur" alt="Lulur rempah" width="1536" height="1024" loading="lazy"></figure><div><h3>Lulur rempah</h3><p>Beras, kunyit, dan cendana untuk mengangkat sel kulit mati, ditutup bilasan hangat.</p></div></article><article class="muncul"><figure class="slot kosong " data-slot data-label="ritual-wajah"><img data-gambar="ritual-wajah" alt="Perawatan wajah" width="1536" height="1024" loading="lazy"></figure><div><h3>Perawatan wajah</h3><p>Pembersihan, uap ringan, dan masker sesuai kondisi kulit.</p></div></article></section>
+<!-- SEKSI: napas -->
+<section id="napas" class="gelap">
+  <h2>Satu menit bernapas</h2>
+  <div class="lingkar" aria-hidden="true"></div>
+  <p id="aba" role="status">Ikuti lingkaran: tarik saat membesar, embuskan saat mengecil.</p>
+  <button class="btn" id="mulai" type="button" aria-pressed="false">Mulai</button>
+</section>
+<!-- SEKSI: suasana -->
+<section id="suasana" class="suasana"><figure class="slot kosong " data-slot data-label="taman"><img data-gambar="taman" alt="Taman kecil dengan kolam" width="1536" height="1024" loading="lazy"></figure><div><h2>Teras, air, dan teh jahe</h2><p>Sebelum dan sesudah perawatan, duduklah di teras belakang selama yang Anda mau.</p></div><figure class="slot kosong " data-slot data-label="bahan"><img data-gambar="bahan" alt="Rempah dan minyak perawatan" width="1536" height="1024" loading="lazy"></figure></section>
+<!-- SEKSI: reservasi -->
+<section id="reservasi">
+  <h2>Susun waktu Anda</h2>
+  <form id="form" novalidate>
+    <fieldset><legend>Ritual</legend>
+      <label><input type="radio" name="r" value="Pijat tradisional" data-h="150000" checked> Pijat tradisional</label>
+      <label><input type="radio" name="r" value="Lulur rempah" data-h="180000"> Lulur rempah</label>
+      <label><input type="radio" name="r" value="Perawatan wajah" data-h="130000"> Perawatan wajah</label>
+    </fieldset>
+    <label for="durasi">Durasi</label><select id="durasi"><option value="1">60 menit</option><option value="1.5">90 menit</option></select>
+    <fieldset><legend>Tambahan</legend><label><input type="checkbox" value="Rendam kaki" data-h="40000"> Rendam kaki (Rp40.000)</label><label><input type="checkbox" value="Pijat kepala" data-h="50000"> Pijat kepala (Rp50.000)</label></fieldset>
+    <label for="tgl">Tanggal</label><input id="tgl" type="date">
+    <label for="jam">Jam</label><select id="jam"><option>10.00</option><option>13.00</option><option>15.00</option><option>18.00</option></select>
+    <label for="nama">Nama</label><input id="nama" autocomplete="name">
+    <p id="galat" role="alert"></p>
+    <p>Perkiraan biaya <output id="total"></output></p>
+    <button class="btn">Kirim lewat WhatsApp</button>
+  </form>
+</section>
+<!-- SEKSI: tanya -->
+<section><h2>Sebelum berkunjung</h2><details><summary>Perlu datang lebih awal?</summary><p>Datanglah 15 menit sebelum jadwal untuk teh sambutan.</p></details><details><summary>Aman untuk ibu hamil?</summary><p>Mohon konsultasikan dengan dokter dulu, lalu beri tahu kami saat reservasi.</p></details><details><summary>Bisa pilih terapis?</summary><p>Bisa memilih terapis perempuan atau laki laki sesuai ketersediaan.</p></details></section>
+</main>
+<footer><p>Rumah Teduh, Jalan Kemuning 5. Usaha, harga, dan alamat ini hanya contoh.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Torsi Garasi, bengkel servis motor dan mobil</title>
+<meta name="description" content="Cek kebutuhan servis dari odometer, pilih jam antrean, kirim lewat WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%2314161A' d='M3 0h13v13l-3 3H0V3z'/%3E%3Cpath fill='%23F4C430' d='M8 3a5 5 0 1 0 5 5h-2a3 3 0 1 1-3-3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke isi</a>
+<div class="progres" aria-hidden="true"></div>
+
+<!-- SEKSI: navigasi -->
+<header class="bar">
+  <a class="brand" href="#top"><i class="ph ph-gear-six" aria-hidden="true"></i>Torsi Garasi</a>
+  <span class="status"><i aria-hidden="true"></i>Buka 08.00 sampai 17.00</span>
+  <nav id="menu" class="menu" aria-label="Utama">
+    <a href="#cek">Cek servis</a><a href="#proses">Proses</a><a href="#layanan">Layanan</a><a href="#tanya">Tanya</a>
+  </nav>
+  <a class="btn kecil" href="#cek">Ambil antrean</a>
+</header>
+<div class="dok">
+  <button class="ikon" id="bukaMenu" aria-controls="menu" aria-expanded="false"><i class="ph ph-list" aria-hidden="true"></i><span>Menu</span></button>
+  <a class="btn" href="#cek">Ambil antrean</a>
+</div>
+
+<main id="isi">
+<!-- SEKSI: hero -->
+<section class="hero" id="top">
+  <figure class="slot kosong foto" data-slot data-label="hero-bengkel"><img data-gambar="hero-bengkel" alt="Mobil di atas lift bengkel, mekanik memeriksa roda" width="1024" height="1536" decoding="async" fetchpriority="high"></figure>
+  <div class="hero-teks">
+    <p class="kode">BENGKEL MOTOR DAN MOBIL / SURABAYA</p>
+    <h1 data-pecah>Servis yang bisa kamu hitung sebelum datang</h1>
+    <p class="lead">Masukkan angka odometer, lihat apa yang perlu diganti dan berapa biayanya, lalu ambil jam antrean. Tanpa tebak tebakan di meja kasir.</p>
+    <div class="aksi"><a class="btn" href="#cek">Cek kebutuhan servis</a><a class="btn garis" data-wa href="#">Tanya mekanik</a></div>
+    <dl class="odo">
+      <div><dt>Kendaraan diservis</dt><dd><span data-hitung="18420">0</span></dd></div>
+      <div><dt>Rata rata selesai</dt><dd><span data-hitung="74">0</span> mnt</dd></div>
+      <div><dt>Garansi kerja</dt><dd><span data-hitung="30">0</span> hari</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- SEKSI: pita -->
+<div class="pita" aria-hidden="true"><div><span>Ganti oli</span><span>Tune up</span><span>Kampas rem</span><span>Spooring</span><span>Servis CVT</span><span>Aki dan kelistrikan</span><span>Ganti oli</span><span>Tune up</span><span>Kampas rem</span><span>Spooring</span><span>Servis CVT</span><span>Aki dan kelistrikan</span></div></div>
+
+<!-- SEKSI: cek servis -->
+<section class="cek" id="cek" aria-labelledby="cek-j">
+  <div class="cek-kepala">
+    <p class="kode">01 / LEMBAR KERJA</p>
+    <h2 id="cek-j">Cek servis dari odometer</h2>
+  </div>
+  <form id="form" novalidate>
+    <div class="panel ukur">
+      <fieldset class="jenis"><legend>Kendaraan</legend>
+        <label><input type="radio" name="jenis" value="motor" checked><span><i class="ph ph-motorcycle" aria-hidden="true"></i>Motor</span></label>
+        <label><input type="radio" name="jenis" value="mobil"><span><i class="ph ph-car-profile" aria-hidden="true"></i>Mobil</span></label>
+      </fieldset>
+      <div class="gauge" aria-hidden="true">
+        <svg viewBox="0 0 200 120"><path class="g-bg" d="M20 110a80 80 0 0 1 160 0"/><path class="g-merah" d="M155 54a80 80 0 0 1 25 56"/><line class="jarum" x1="100" y1="110" x2="100" y2="40"/><circle cx="100" cy="110" r="7"/></svg>
+        <figure class="slot kosong lepas" data-slot data-label="oli-botol"><img data-gambar="oli-botol" alt="" width="1024" height="1536" loading="lazy" decoding="async"></figure>
+      </div>
+      <label class="rentang">Odometer sekarang <output id="odoT">12.000 km</output>
+        <input type="range" id="odo" min="0" max="100000" step="500" value="12000"></label>
+      <label class="rentang">Jarak sejak servis terakhir <output id="jarakT">3.000 km</output>
+        <input type="range" id="jarak" min="0" max="20000" step="250" value="3000"></label>
+    </div>
+    <div class="panel hasil">
+      <h3>Rekomendasi <small id="jumlahItem">0 item</small></h3>
+      <ul id="item" class="item"></ul>
+      <p class="total"><span>Estimasi</span><b id="total">Rp0</b><small id="durasi">0 menit</small></p>
+    </div>
+    <div class="panel jadwal">
+      <h3>Antrean hari ini</h3>
+      <div id="slot" class="slotjam" role="radiogroup" aria-label="Jam antrean"></div>
+      <label class="isian">Nama<input id="nama" autocomplete="name" aria-describedby="galat"></label>
+      <label class="isian">Nomor polisi<input id="nopol" placeholder="L 1234 AB" autocapitalize="characters" aria-describedby="galat"></label>
+      <p id="galat" class="galat" role="alert"></p>
+      <button class="btn penuh" type="submit"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Kirim ke WhatsApp</button>
+    </div>
+  </form>
+</section>
+
+<!-- SEKSI: proses -->
+<section class="proses" id="proses" aria-labelledby="proses-j">
+  <p class="kode">02 / ALUR</p>
+  <h2 id="proses-j">Empat langkah, semuanya kamu lihat</h2>
+  <figure class="slot kosong lepas kunci" data-slot data-label="kunci-pas"><img data-gambar="kunci-pas" alt="" width="1024" height="1024" loading="lazy" decoding="async"></figure>
+  <ol class="tl">
+    <li><b>Datang sesuai jam</b><p>Nomor antrean sudah di WhatsApp, motor langsung masuk bay.</p></li>
+    <li><b>Diagnosa terbuka</b><p>Mekanik memeriksa di depanmu dan mengirim foto bagian yang aus.</p></li>
+    <li><b>Setuju dulu, baru kerja</b><p>Tidak ada penggantian tanpa persetujuan dan harga tertulis.</p></li>
+    <li><b>Ambil dan bawa pulang part lama</b><p>Nota rinci, garansi 30 hari, dan pengingat servis berikutnya.</p></li>
+  </ol>
+</section>
+
+<!-- SEKSI: layanan -->
+<section class="layanan" id="layanan" aria-labelledby="layanan-j">
+  <p class="kode">03 / BAY</p>
+  <h2 id="layanan-j">Yang dikerjakan di sini</h2>
+  <div class="bento">
+    <article class="k besar"><figure class="slot kosong foto" data-slot data-label="mekanik"><img data-gambar="mekanik" alt="Tangan mekanik mengencangkan baut mesin motor dengan kunci torsi" width="1536" height="1024" loading="lazy" decoding="async"></figure><div><h3>Mesin dan tune up</h3><p>Setel klep, bersihkan throttle body, ganti busi dan filter sesuai jarak tempuh.</p></div></article>
+    <article class="k"><figure class="slot kosong foto" data-slot data-label="servis-mesin"><img data-gambar="servis-mesin" alt="Oli baru dituang ke mesin mobil" width="1024" height="1024" loading="lazy" decoding="async"></figure><div><h3>Oli dan cairan</h3><p>Oli mesin, gardan, minyak rem, radiator.</p></div></article>
+    <article class="k teks"><i class="ph ph-disc" aria-hidden="true"></i><h3>Rem dan kaki kaki</h3><p>Kampas, cakram, shock, spooring dan balancing.</p></article>
+    <article class="k teks kuning"><i class="ph ph-lightning" aria-hidden="true"></i><h3>Aki dan kelistrikan</h3><p>Tes aki gratis, lampu, starter, sensor.</p></article>
+    <article class="k lebar"><figure class="slot kosong foto" data-slot data-label="ruang-tunggu"><img data-gambar="ruang-tunggu" alt="Ruang tunggu dengan kaca menghadap bay servis" width="1536" height="1024" loading="lazy" decoding="async"></figure><div><h3>Ruang tunggu berkaca</h3><p>Lihat kendaraanmu dikerjakan sambil minum kopi dan isi daya ponsel.</p></div></article>
+  </div>
+</section>
+
+<!-- SEKSI: ulasan -->
+<section class="ulasan" aria-labelledby="ulasan-j">
+  <h2 id="ulasan-j" class="kode">04 / KATA PELANGGAN</h2>
+  <blockquote><p>Estimasi di web Rp410 ribu, nota akhirnya Rp405 ribu. Pertama kali bengkel bikin saya lega.</p><cite>Dimas, Avanza 2017</cite></blockquote>
+  <blockquote><p>Kampas rem lama dikasih lihat dan difoto. Nggak ada drama tambah ini itu.</p><cite>Rani, Vario 125</cite></blockquote>
+</section>
+
+<!-- SEKSI: tanya -->
+<section class="tanya" id="tanya" aria-labelledby="tanya-j">
+  <h2 id="tanya-j">Tanya cepat</h2>
+  <details><summary>Boleh bawa oli sendiri?</summary><p>Boleh. Biaya jasa ganti oli tetap berlaku, dan kami cek dulu kesesuaian kekentalannya.</p></details>
+  <details><summary>Kalau telat dari jam antrean?</summary><p>Kami tunggu 15 menit. Lewat dari itu, kendaraan masuk ke slot kosong berikutnya.</p></details>
+  <details><summary>Bisa servis panggilan?</summary><p>Untuk ganti aki dan mogok ringan dalam radius 10 km. Hubungi lewat WhatsApp.</p></details>
+  <details><summary>Estimasi di web pasti sama?</summary><p>Estimasi memakai harga contoh part standar. Harga akhir selalu kami tulis dan kamu setujui sebelum dikerjakan.</p></details>
+</section>
+</main>
+
+<!-- SEKSI: footer -->
+<footer class="kaki">
+  <p class="brand">Torsi Garasi</p>
+  <address>Jl. Contoh Raya 27, Surabaya<br>Senin sampai Sabtu, 08.00 sampai 17.00</address>
+  <p><a data-wa href="#">WhatsApp</a> &middot; <a href="#privasi">Privasi</a> &middot; <a href="#syarat">Syarat</a></p>
+  <p id="privasi" class="catatan">Privasi: nama dan nomor polisi hanya dipakai untuk antrean.</p>
+  <p id="syarat" class="catatan">Syarat: harga di halaman ini adalah contoh.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

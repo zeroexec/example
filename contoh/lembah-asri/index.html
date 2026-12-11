@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Lembah Asri: perumahan (contoh)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2323302b' d='M3 15 16 3l13 12v14H3z'/%3E%3Cpath fill='%23c98a2e' d='M12 19h8v10h-8z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Jost:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- SEKSI: navigasi -->
+<nav aria-label="Menu utama"><a href="#top">Lembah Asri</a><a href="#tipe">Tipe rumah</a><a href="#lokasi">Lokasi</a><a href="#tanya">Tanya</a><div class="aksi"><a href="#kpr">Hitung KPR</a><a href="#survei">Jadwal survei</a></div></nav>
+<main>
+<!-- SEKSI: hero -->
+<header id="top" class="hero">
+  <figure class="slot kosong " data-slot data-label="hero-rumah"><img data-gambar="hero-rumah" alt="Deretan rumah dengan latar perbukitan" width="1536" height="1024"></figure>
+  <div><h1>Pulang ke udara yang lebih lapang</h1><p>Perumahan 84 unit dengan taman bersama dan jalan lingkungan selebar delapan meter.</p><a class="btn" href="#tipe">Lihat tipe rumah</a></div>
+</header>
+<!-- SEKSI: tipe -->
+<section id="tipe"><h2>Pilih ukuran hidup Anda</h2><div role="tablist" aria-label="Tipe rumah"><button type="button" role="tab" id="t36" aria-controls="p36" aria-selected="true">Tipe 36</button><button type="button" role="tab" id="t45" aria-controls="p45" aria-selected="false" tabindex=-1>Tipe 45</button><button type="button" role="tab" id="t60" aria-controls="p60" aria-selected="false" tabindex=-1>Tipe 60</button></div><div class="panel" role="tabpanel" id="p36" aria-labelledby="t36"><figure class="slot kosong " data-slot data-label="tipe-36"><img data-gambar="tipe-36" alt="Rumah tipe 36" width="1536" height="1024" loading="lazy"></figure><dl><div><dt>Luas tanah</dt><dd>72 m²</dd></div><div><dt>Kamar tidur</dt><dd>2</dd></div><div><dt>Kamar mandi</dt><dd>1</dd></div><div><dt>Harga mulai</dt><dd>Rp420 juta</dd></div></dl><a class="btn" href="#kpr" data-harga="420000000">Hitung cicilan tipe 36</a></div><div class="panel" role="tabpanel" id="p45" aria-labelledby="t45" hidden><figure class="slot kosong " data-slot data-label="tipe-45"><img data-gambar="tipe-45" alt="Rumah tipe 45" width="1536" height="1024" loading="lazy"></figure><dl><div><dt>Luas tanah</dt><dd>90 m²</dd></div><div><dt>Kamar tidur</dt><dd>2</dd></div><div><dt>Kamar mandi</dt><dd>1</dd></div><div><dt>Harga mulai</dt><dd>Rp560 juta</dd></div></dl><a class="btn" href="#kpr" data-harga="560000000">Hitung cicilan tipe 45</a></div><div class="panel" role="tabpanel" id="p60" aria-labelledby="t60" hidden><figure class="slot kosong " data-slot data-label="tipe-60"><img data-gambar="tipe-60" alt="Rumah tipe 60" width="1536" height="1024" loading="lazy"></figure><dl><div><dt>Luas tanah</dt><dd>120 m²</dd></div><div><dt>Kamar tidur</dt><dd>3</dd></div><div><dt>Kamar mandi</dt><dd>2</dd></div><div><dt>Harga mulai</dt><dd>Rp780 juta</dd></div></dl><a class="btn" href="#kpr" data-harga="780000000">Hitung cicilan tipe 60</a></div></section>
+<!-- SEKSI: kpr -->
+<section id="kpr" class="gelap">
+  <div><h2>Simulasi KPR</h2><p>Hitungan anuitas dengan bunga tetap. Angka bunga hanya contoh, keputusan dan bunga akhir ada di bank.</p><p>Cicilan per bulan</p><output id="cicil"></output><p id="rinci"></p></div>
+  <form id="hitung">
+    <label for="unit">Unit</label><select id="unit"><option value="420000000">Tipe 36 (Rp420 juta)</option><option value="560000000">Tipe 45 (Rp560 juta)</option><option value="780000000">Tipe 60 (Rp780 juta)</option></select>
+    <label for="dp">Uang muka: <b id="v-dp"></b></label><input id="dp" type="range" min="5" max="50" step="5" value="20">
+    <label for="tenor">Tenor: <b id="v-tenor"></b></label><input id="tenor" type="range" min="5" max="25" step="5" value="15">
+    <label for="bunga">Bunga per tahun: <b id="v-bunga"></b></label><input id="bunga" type="range" min="3" max="14" step="0.5" value="8">
+  </form>
+</section>
+<!-- SEKSI: lokasi -->
+<section id="lokasi" class="lokasi">
+  <div><h2>Dekat yang perlu</h2><ul><li><b>5 menit</b> sekolah dasar</li><li><b>8 menit</b> pasar</li><li><b>12 menit</b> rumah sakit</li><li><b>20 menit</b> stasiun</li></ul><p>Waktu tempuh contoh, di luar jam padat.</p></div>
+  <figure class="slot kosong " data-slot data-label="lingkungan"><img data-gambar="lingkungan" alt="Taman bermain di lingkungan perumahan" width="1536" height="1024" loading="lazy"></figure><figure class="slot kosong " data-slot data-label="interior"><img data-gambar="interior" alt="Ruang keluarga yang terang" width="1536" height="1024" loading="lazy"></figure>
+</section>
+<!-- SEKSI: survei -->
+<section id="survei">
+  <h2>Jadwalkan survei</h2>
+  <form id="form" novalidate><label for="nama">Nama</label><input id="nama" autocomplete="name"><label for="tgl">Tanggal kunjungan</label><input id="tgl" type="date"><p id="galat" role="alert"></p><button class="btn">Kirim lewat WhatsApp</button></form>
+</section>
+<!-- SEKSI: tanya -->
+<section id="tanya"><h2>Tanya jawab</h2><details><summary>Bisa dibeli tunai bertahap?</summary><p>Bisa, jadwal pembayaran dibahas saat survei.</p></details><details><summary>Dokumen apa yang perlu disiapkan?</summary><p>KTP, kartu keluarga, NPWP, dan bukti penghasilan. Bank dapat meminta tambahan.</p></details><details><summary>Kapan rumah diserahterimakan?</summary><p>Dalam contoh ini, 12 bulan setelah akad.</p></details></section>
+</main>
+<footer><p>Lembah Asri adalah proyek fiktif. Harga, bunga, jarak, dan jadwal hanya contoh.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

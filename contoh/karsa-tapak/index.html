@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>PT Karsa Tapak: perencana dan kontraktor (contoh)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314181d' d='M3 3h12v26H3z'/%3E%3Cpath fill='%23c8281e' d='M18 16 29 3v26z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- SEKSI: navigasi -->
+<header class="bar"><a class="merek" href="#beranda">Karsa Tapak</a>
+<button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" aria-label="Menu utama"><a href="#beranda">Beranda</a><a href="#layanan">Layanan</a><a href="#proyek">Proyek</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav></header>
+<main>
+<!-- SEKSI: beranda -->
+<section id="beranda" class="hal beranda" data-judul="Beranda">
+  <h1 tabindex="-1">Bangunan yang selesai sesuai gambar</h1>
+  <div><p>Kami merencanakan, membangun, dan merenovasi gedung usaha serta fasilitas publik.</p><a class="btn" href="#kontak">Ajukan proyek</a></div>
+  <figure class="slot kosong " data-slot data-label="hero-lokasi"><img data-gambar="hero-lokasi" alt="Tim memeriksa rangka bangunan" width="1536" height="1024"></figure>
+  <dl><div><dt>Tahun berdiri</dt><dd>2014</dd></div><div><dt>Proyek selesai</dt><dd data-hitung="86">86</dd></div><div><dt>Tenaga tetap</dt><dd data-hitung="32">32</dd></div></dl>
+</section>
+<!-- SEKSI: layanan -->
+<section id="layanan" class="hal" data-judul="Layanan"><h1 tabindex="-1">Layanan</h1><div><details open><summary>Perencanaan</summary><p>Survei lahan, gambar kerja, dan anggaran biaya sebelum satu batu pun dipasang.</p><a href="#kontak" data-perlu="Perencanaan">Konsultasikan perencanaan</a></details><details><summary>Pembangunan</summary><p>Pelaksanaan dengan jadwal mingguan, mandor tetap, dan laporan foto.</p><a href="#kontak" data-perlu="Pembangunan">Konsultasikan pembangunan</a></details><details><summary>Renovasi</summary><p>Perbaikan struktur dan tata ulang ruang tanpa menghentikan seluruh kegiatan Anda.</p><a href="#kontak" data-perlu="Renovasi">Konsultasikan renovasi</a></details></div></section>
+<!-- SEKSI: proyek -->
+<section id="proyek" class="hal" data-judul="Proyek"><h1 tabindex="-1">Proyek pilihan</h1>
+  <div class="saring" role="group" aria-label="Saring proyek"><button aria-pressed="true">Semua</button><button aria-pressed="false">Industri</button><button aria-pressed="false">Publik</button><button aria-pressed="false">Kesehatan</button></div>
+  <div class="proyek"><article data-k="Industri"><figure class="slot kosong " data-slot data-label="proyek-gudang"><img data-gambar="proyek-gudang" alt="Gudang distribusi" width="1536" height="1024" loading="lazy"></figure><h3>Gudang distribusi</h3><p>Industri · 2025</p></article><article data-k="Publik"><figure class="slot kosong " data-slot data-label="proyek-sekolah"><img data-gambar="proyek-sekolah" alt="Sayap kelas sekolah" width="1536" height="1024" loading="lazy"></figure><h3>Sayap kelas sekolah</h3><p>Publik · 2024</p></article><article data-k="Kesehatan"><figure class="slot kosong " data-slot data-label="proyek-klinik"><img data-gambar="proyek-klinik" alt="Renovasi klinik" width="1536" height="1024" loading="lazy"></figure><h3>Renovasi klinik</h3><p>Kesehatan · 2026</p></article></div>
+</section>
+<!-- SEKSI: tentang -->
+<section id="tentang" class="hal tentang" data-judul="Tentang"><h1 tabindex="-1">Tentang kami</h1>
+  <figure class="slot kosong " data-slot data-label="tim"><img data-gambar="tim" alt="Tim Karsa Tapak di lokasi proyek" width="1536" height="1024" loading="lazy"></figure>
+  <div><h2>Cara kami bekerja</h2><p>Satu penanggung jawab untuk setiap proyek, anggaran terbuka, dan perubahan pekerjaan selalu ditulis sebelum dikerjakan.</p><h2>Visi</h2><p>Menjadi mitra bangun yang dipercaya karena jujur soal waktu dan biaya.</p></div>
+  <figure class="slot kosong " data-slot data-label="studio"><img data-gambar="studio" alt="Meja gambar di studio perencanaan" width="1536" height="1024" loading="lazy"></figure>
+</section>
+<!-- SEKSI: kontak -->
+<section id="kontak" class="hal kontak" data-judul="Kontak"><h1 tabindex="-1">Kontak</h1>
+  <address>Jalan Cemara 21, Semarang<br>Senin sampai Jumat, 08.00 sampai 17.00<br><a href="mailto:halo@example.com">halo@example.com</a></address>
+  <form id="form" novalidate><label for="nama">Nama dan instansi</label><input id="nama" autocomplete="name"><label for="perlu">Kebutuhan</label><select id="perlu"><option>Perencanaan</option><option>Pembangunan</option><option>Renovasi</option></select><label for="pesan">Ceritakan proyek Anda</label><textarea id="pesan" rows="4"></textarea><p id="galat" role="alert"></p><button class="btn">Kirim lewat WhatsApp</button></form>
+</section>
+</main>
+<footer><p>PT Karsa Tapak adalah perusahaan fiktif. Semua nama, angka, dan alamat hanya contoh.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

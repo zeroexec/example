@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Undangan Pernikahan Sekar &amp; Bima</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d2f66' d='M5 31V13a11 11 0 0 1 22 0v18z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- SEKSI: sampul -->
+<div id="sampul" role="dialog" aria-modal="true" aria-labelledby="s-judul" hidden>
+  <i class="daun kiri"></i><i class="daun kanan"></i>
+  <div class="isi">
+    <p>Undangan pernikahan</p>
+    <h2 id="s-judul">Sekar &amp; Bima</h2>
+    <p>Kepada Yth.<br><strong data-tamu>Bapak/Ibu/Saudara/i</strong></p>
+    <button class="btn" id="buka">Buka undangan</button>
+  </div>
+</div>
+
+<div id="halaman">
+<nav aria-label="Menu undangan">
+  <a href="#top">Mempelai</a><a href="#acara">Acara</a><a href="#cerita">Cerita</a><a href="#rsvp">RSVP</a><a href="#kado">Kado</a>
+</nav>
+<main>
+<!-- SEKSI: hero -->
+<header id="top" class="hero">
+  <figure class="slot kosong lengkung" data-slot data-label="mempelai"><img data-gambar="mempelai" alt="Sekar dan Bima berbusana adat" width="1024" height="1536"></figure>
+  <div>
+    <p>Kami akan menikah</p>
+    <h1>Sekar <span>&amp;</span> Bima</h1>
+    <p><time datetime="2027-06-12">Sabtu, 12 Juni 2027</time> · Yogyakarta</p>
+    <div class="hitung" role="timer" aria-label="Hitung mundur"><span><b id="h">0</b>hari</span><span><b id="j">0</b>jam</span><span><b id="m">0</b>menit</span><span><b id="d">0</b>detik</span></div>
+  </div>
+</header>
+
+<!-- SEKSI: mempelai -->
+<section class="duo muncul">
+  <article><figure class="slot kosong lengkung" data-slot data-label="sekar"><img data-gambar="sekar" alt="Potret Sekar" width="1024" height="1536" loading="lazy"></figure><h2>Sekar Ayuningtyas</h2><p>Putri Bapak Hadi Wiryawan dan Ibu Ratna Dewi</p></article>
+  <article><figure class="slot kosong lengkung" data-slot data-label="bima"><img data-gambar="bima" alt="Potret Bima" width="1024" height="1536" loading="lazy"></figure><h2>Bima Prasetya</h2><p>Putra Bapak Agus Santoso dan Ibu Lestari</p></article>
+</section>
+
+<!-- SEKSI: acara -->
+<section id="acara" class="biru muncul">
+  <h2>Hari bahagia</h2>
+  <div class="dua">
+    <article><h3>Akad nikah</h3><p>08.00 sampai 10.00 WIB<br>Pendopo Kenanga, Jalan Melati 8</p></article>
+    <article><h3>Resepsi</h3><p>11.00 sampai 14.00 WIB<br>Taman Pendopo Kenanga</p></article>
+  </div>
+  <p class="aksi"><a class="btn" id="kalender" target="_blank" rel="noopener">Simpan ke kalender</a><a class="btn garis" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Yogyakarta">Buka peta</a></p>
+</section>
+
+<!-- SEKSI: cerita -->
+<section id="cerita" class="muncul">
+  <h2>Cerita kami</h2>
+  <ol class="waktu">
+    <li><b>2021</b>Bertemu sebagai relawan perpustakaan keliling.</li>
+    <li><b>2023</b>Mulai berjalan bersama, dari warung soto ke warung soto.</li>
+    <li><b>2026</b>Bima melamar, Sekar menjawab iya.</li>
+  </ol>
+  <div class="galeri" tabindex="0" aria-label="Galeri foto, geser untuk melihat">
+    <figure class="slot kosong" data-slot data-label="galeri-taman"><img data-gambar="galeri-taman" alt="Berjalan di taman" width="1536" height="1024" loading="lazy"></figure>
+    <figure class="slot kosong" data-slot data-label="galeri-cincin"><img data-gambar="galeri-cincin" alt="Sepasang cincin" width="1024" height="1024" loading="lazy"></figure>
+    <figure class="slot kosong" data-slot data-label="galeri-tawa"><img data-gambar="galeri-tawa" alt="Tertawa bersama" width="1024" height="1024" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- SEKSI: rsvp -->
+<section id="rsvp" class="muncul">
+  <h2>Konfirmasi hadir</h2>
+  <form id="form" novalidate>
+    <label for="nama">Nama</label><input id="nama" autocomplete="name" aria-describedby="galat">
+    <p id="galat" role="alert"></p>
+    <fieldset><legend>Kehadiran</legend><label><input type="radio" name="hadir" value="Hadir" checked> Hadir</label><label><input type="radio" name="hadir" value="Berhalangan hadir"> Berhalangan</label></fieldset>
+    <label for="jml">Jumlah tamu</label><select id="jml"><option>1</option><option>2</option></select>
+    <label for="doa">Ucapan dan doa</label><textarea id="doa" rows="3"></textarea>
+    <button class="btn">Kirim lewat WhatsApp</button>
+  </form>
+</section>
+
+<!-- SEKSI: kado -->
+<section id="kado" class="biru muncul">
+  <h2>Tanda kasih</h2>
+  <p>Doa restu Anda sudah sangat berarti. Bila ingin mengirim hadiah, gunakan rekening contoh ini.</p>
+  <p class="rek">Bank Contoh<b id="norek">0000 1234 5678</b>a.n. Sekar Ayuningtyas</p>
+  <button class="btn" id="salin">Salin nomor</button> <span id="status" role="status"></span>
+</section>
+<footer><h2>Sekar &amp; Bima</h2><p>Sampai jumpa di hari bahagia kami.</p></footer>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

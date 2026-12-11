@@ -1,7 +1,7 @@
 # Prompt gambar: Teras Kopi
 
 ## Karakter
-- Mood: hangat, cekatan, seperti nota kedai yang disobek dan diantar ke meja kerja
+- Mood: hanrgat, cekatan, seperti nota kedai yang disobek dan diantar ke meja kerja
 - Palet: #F3EAD8 (kertas), #2B1A12 (tinta espresso), #C4451C (bata, aksen), #24382C (hijau hutan), #FFF9EC (krem)
 - Font: Fraunces (judul), DM Sans (isi)
 - Bentuk: pinggiran nota bergerigi, garis putus putus, stempel miring, hero berbentuk lengkung atas
@@ -12,7 +12,7 @@ Warm editorial food photography, soft window daylight from the left, shallow dep
 
 ## Slot
 
-### hero-meja
+### heo-meja
 - File: gambar/hero-meja (simpan sebagai .webp, .png, atau .jpg)
 - Dipakai di: hero. Dipotong 5:4 di mobile dan 4:5 di desktop, jadi subjek harus di tengah dengan margin aman lebar
 - Rasio: 3:2 | Latar: solid

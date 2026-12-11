@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sumur Bersama: galang dana air bersih (contoh)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230a6785' d='M16 2s11 12 11 19a11 11 0 0 1-22 0C5 14 16 2 16 2z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- SEKSI: navigasi -->
+<nav aria-label="Menu utama"><a href="#top">Sumur Bersama</a><a href="#cerita">Cerita</a><a href="#dana">Rincian dana</a><a href="#tanya">Tanya</a><a class="cta" href="#donasi">Donasi sekarang</a></nav>
+<!-- SEKSI: hero -->
+<header id="top" class="hero">
+  <figure class="slot kosong " data-slot data-label="hero-desa"><img data-gambar="hero-desa" alt="Warga desa membawa jeriken air" width="1536" height="1024"></figure>
+  <div><h1>Air bersih lebih dekat untuk Dusun Randu</h1><p>Kampanye contoh untuk membangun satu sumur bor bagi 64 keluarga.</p></div>
+</header>
+<div class="isi">
+<main>
+<!-- SEKSI: cerita -->
+<section id="cerita"><h2>Perjalanan air</h2><ol><li class="muncul"><figure class="slot kosong " data-slot data-label="cerita-antre"><img data-gambar="cerita-antre" alt="Hari ini: antre dan memikul" width="1536" height="1024" loading="lazy"></figure><h3>Hari ini: antre dan memikul</h3><p>Warga berjalan jauh untuk beberapa jeriken air saat kemarau.</p></li><li class="muncul"><figure class="slot kosong " data-slot data-label="cerita-gali"><img data-gambar="cerita-gali" alt="Berikutnya: mengebor bersama" width="1536" height="1024" loading="lazy"></figure><h3>Berikutnya: mengebor bersama</h3><p>Survei, pengeboran, lalu pemasangan pompa dikerjakan bersama warga.</p></li><li class="muncul"><figure class="slot kosong " data-slot data-label="cerita-air"><img data-gambar="cerita-air" alt="Tujuannya: air dekat rumah" width="1536" height="1024" loading="lazy"></figure><h3>Tujuannya: air dekat rumah</h3><p>Pipa mengalir ke bak umum dan dirawat oleh pengurus kampung.</p></li></ol></section>
+<!-- SEKSI: dana -->
+<section id="dana" class="muncul"><h2>Ke mana dana dipakai</h2><p>Target Rp85.000.000, dibagi seperti ini.</p><ul class="batang"><li>Pengeboran dan pompa <b>60%</b><i style="--v:0.6"></i></li><li>Pipa dan bak penampung <b>28%</b><i style="--v:0.28"></i></li><li>Pelatihan perawatan <b>7%</b><i style="--v:0.07"></i></li><li>Operasional <b>5%</b><i style="--v:0.05"></i></li></ul></section>
+<!-- SEKSI: kabar -->
+<section class="kabar"><figure class="slot kosong " data-slot data-label="relawan"><img data-gambar="relawan" alt="Relawan mengukur lokasi sumur" width="1536" height="1024" loading="lazy"></figure><figure class="slot kosong " data-slot data-label="warga"><img data-gambar="warga" alt="Warga bermusyawarah" width="1536" height="1024" loading="lazy"></figure><h2>Dikerjakan bersama warga</h2><p>Lokasi dipilih lewat musyawarah, dan pengurus perawatan ditunjuk sebelum pengeboran dimulai.</p></section>
+<!-- SEKSI: tanya -->
+<section id="tanya"><h2>Tanya jawab</h2><details><summary>Bagaimana saya tahu dana sampai?</summary><p>Dalam contoh ini, laporan bulanan dikirim ke donatur lewat pesan.</p></details><details><summary>Bolehkah tanpa nama?</summary><p>Boleh. Centang pilihan sembunyikan nama.</p></details><details><summary>Bagaimana bila dana melebihi target?</summary><p>Kelebihan dana dipakai untuk perawatan pompa dan dicatat di laporan.</p></details></section>
+</main>
+<!-- SEKSI: donasi -->
+<aside id="donasi" aria-labelledby="jd">
+  <h2 id="jd">Ikut mengalirkan</h2>
+  <div class="tangki" aria-hidden="true"><i id="air"></i></div>
+  <p class="angka"><b id="kumpul">Rp0</b> terkumpul dari Rp85.000.000</p>
+  <p id="persen"></p>
+  <form id="form" novalidate>
+    <fieldset><legend>Pilih nominal</legend><label><input type="radio" name="nom" value="50000">Rp50 rb</label><label><input type="radio" name="nom" value="100000" checked>Rp100 rb</label><label><input type="radio" name="nom" value="250000">Rp250 rb</label><label><input type="radio" name="nom" value="0">Lainnya</label></fieldset>
+    <label for="lain">Nominal lain (minimal Rp10.000)</label><input id="lain" type="number" min="10000" inputmode="numeric">
+    <p id="dampak" role="status"></p>
+    <label for="nama">Nama</label><input id="nama" autocomplete="name">
+    <label class="cek"><input type="checkbox" id="anonim"> Sembunyikan nama saya</label>
+    <p id="galat" role="alert"></p>
+    <button class="btn">Konfirmasi lewat WhatsApp</button>
+  </form>
+  <p class="catatan">Ini halaman contoh. Jangan mengirim uang.</p>
+</aside>
+</div>
+<footer><p>Sumur Bersama adalah kampanye fiktif. Semua angka dan nama hanya contoh.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AlirKas: catatan kas untuk usaha kecil</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23123a2e'/%3E%3Cpath d='M6 21q5-14 10-5t10-5' fill='none' stroke='%23c9b6ff' stroke-width='4'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- SEKSI: navigasi -->
+<nav aria-label="Menu utama"><a href="#top">AlirKas</a><a href="#demo">Demo</a><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="#tanya">Tanya</a><a class="cta" href="#coba">Coba gratis</a></nav>
+<main>
+<!-- SEKSI: hero dan demo -->
+<header id="top" class="hero">
+  <div class="judul"><h1>Tahu ke mana uang usaha mengalir</h1><p>Catat pemasukan dan pengeluaran dari ponsel. Saldo dan laporan terhitung sendiri.</p><a class="btn" href="#coba">Coba 14 hari gratis</a></div>
+  <div id="demo" class="demo">
+    <h2>Coba langsung</h2>
+    <p>Saldo hari ini <output id="saldo"></output></p>
+    <div id="grafik" aria-hidden="true"></div>
+    <form id="catat" novalidate>
+      <label for="nominal">Nominal (Rp)</label><input id="nominal" type="number" min="1" inputmode="numeric" aria-describedby="galat1">
+      <button class="btn" value="1">Uang masuk</button><button class="btn garis" value="-1">Uang keluar</button>
+      <p id="galat1" role="alert"></p>
+    </form>
+    <ul id="riwayat" aria-live="polite"></ul>
+  </div>
+</header>
+<!-- SEKSI: fitur -->
+<section id="fitur"><h2>Dibuat untuk meja kasir, bukan ruang rapat</h2><div class="fitur"><article class="muncul"><figure class="slot kosong " data-slot data-label="fitur-catat"><img data-gambar="fitur-catat" alt="Pemilik warung mencatat penjualan di ponsel" width="1536" height="1024" loading="lazy"></figure><h3>Catat dalam hitungan detik</h3><p>Masukkan nominal, pilih masuk atau keluar, selesai.</p></article><article class="muncul"><figure class="slot kosong " data-slot data-label="fitur-struk"><img data-gambar="fitur-struk" alt="Struk belanja difoto dengan ponsel" width="1536" height="1024" loading="lazy"></figure><h3>Simpan foto struk</h3><p>Bukti belanja menempel pada catatannya.</p></article><article class="muncul"><figure class="slot kosong " data-slot data-label="fitur-laporan"><img data-gambar="fitur-laporan" alt="Pemilik usaha membaca laporan di meja" width="1536" height="1024" loading="lazy"></figure><h3>Laporan yang terbaca</h3><p>Ringkasan harian dan bulanan tanpa istilah rumit.</p></article></div></section>
+<!-- SEKSI: cerita -->
+<section class="gelap"><h2>Cerita pengguna</h2><figure class="cerita muncul"><figure class="slot kosong " data-slot data-label="pengguna-warung"><img data-gambar="pengguna-warung" alt="Potret pemilik warung" width="1024" height="1024" loading="lazy"></figure><figcaption><blockquote>Sekarang saya tahu hari mana yang paling ramai.</blockquote>Bu Wati, warung makan</figcaption></figure><figure class="cerita muncul"><figure class="slot kosong " data-slot data-label="pengguna-bengkel"><img data-gambar="pengguna-bengkel" alt="Potret pemilik bengkel" width="1024" height="1024" loading="lazy"></figure><figcaption><blockquote>Uang usaha dan uang rumah tidak tercampur lagi.</blockquote>Pak Dedi, bengkel</figcaption></figure></section>
+<!-- SEKSI: harga -->
+<section id="harga">
+  <h2>Harga yang jelas</h2>
+  <label class="saklar"><input type="checkbox" id="tahunan"> Bayar tahunan, hemat dua bulan</label>
+  <div class="daftar"><article class="paket "><h3>Gratis</h3><p class="harga"><b data-bulan="0" data-tahun="0"></b><span></span></p><p>Satu pengguna, 100 catatan per bulan.</p><a class="btn" href="#coba" data-paket="Gratis">Pilih Gratis</a></article><article class="paket unggul"><h3>Usaha</h3><p class="harga"><b data-bulan="49000" data-tahun="490000"></b><span></span></p><p>Catatan tanpa batas, foto struk, tiga pengguna.</p><a class="btn" href="#coba" data-paket="Usaha">Pilih Usaha</a></article><article class="paket "><h3>Tim</h3><p class="harga"><b data-bulan="129000" data-tahun="1290000"></b><span></span></p><p>Banyak cabang, sepuluh pengguna, ekspor laporan.</p><a class="btn" href="#coba" data-paket="Tim">Pilih Tim</a></article></div>
+</section>
+<!-- SEKSI: tanya -->
+<section id="tanya"><h2>Tanya jawab</h2><details><summary>Perlu kartu kredit untuk mencoba?</summary><p>Tidak. Masa coba berlangsung 14 hari.</p></details><details><summary>Bisa dipakai di ponsel lama?</summary><p>Bisa, cukup ponsel dengan peramban terbaru.</p></details><details><summary>Apakah data bisa diunduh?</summary><p>Bisa, kapan saja dalam bentuk lembar kerja.</p></details></section>
+<!-- SEKSI: coba -->
+<section id="coba" class="lila">
+  <h2>Mulai masa coba</h2>
+  <form id="daftar" novalidate>
+    <label for="usaha">Nama usaha</label><input id="usaha" autocomplete="organization" aria-describedby="galat2">
+    <label for="pk">Paket</label><select id="pk"><option>Gratis</option><option selected>Usaha</option><option>Tim</option></select>
+    <p id="galat2" role="alert"></p>
+    <button class="btn">Daftar lewat WhatsApp</button>
+  </form>
+</section>
+</main>
+<footer><p>AlirKas adalah aplikasi fiktif. Nama, harga, dan ulasan hanya contoh.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
